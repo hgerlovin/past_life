@@ -1,0 +1,26 @@
+#!/bin/bash -l
+#
+# Run under the cbs project:
+#$ -P lagest
+# Run in the current working directory:
+#$ -cwd
+# Name the job:
+#$ -N BC1_truths
+# Join the standard output and error into a single file:
+#$ -j y
+# Send a message when the job aborts only:
+#$ -m a
+# Request enough time for smallest interval runs
+#$ -l h_rt=12:00:00
+#$ -l mem_per_core=4G
+# requests one machine node with at least 10 processors
+#$ -pe omp 8
+#$ -t 1-198:1
+
+sim=$[$SGE_TASK_ID+2]
+
+# Run linux/application commands for job
+module load R/3.2.3
+
+Rscript extra_truthFits.R $NSLOTS $sim /projectnb/lagest/Datasets/Basecase1/ /project/lagest/BC1_Truth/BC1_cpn_
+

@@ -1,0 +1,26 @@
+#!/bin/bash -l
+#
+# Run under the cbs project:
+#$ -P lagest
+# Run in the current working directory:
+#$ -cwd
+# Name the job:
+#$ -N hf10_4g
+# Join the standard output and error into a single file:
+#$ -j y
+# Send a message when the job aborts or ends:
+#$ -m a
+# Request enough time for smallest interval runs
+#$ -l h_rt=12:00:00
+# requests one machine node with at least 16 processors
+#$ -pe omp 3
+#$ -l mem_per_core=8G
+#$ -t 1-1000:1
+#$ -q bstats,linga
+
+sim=$[$SGE_TASK_ID]
+
+# Run linux/application commands for job
+module load R/3.2.3
+
+Rscript RunHalf10_4G.R $sim

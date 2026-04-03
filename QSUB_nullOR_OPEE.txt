@@ -1,0 +1,25 @@
+#!/bin/bash -l
+#
+# Run under the cbs project:
+#$ -P lagest
+# Run in the current working directory:
+#$ -cwd
+# Name the job:
+#$ -N opee_nullOR
+# Join the standard output and error into a single file:
+#$ -j y
+# Send a message when the job aborts only:
+#$ -m a
+# Request enough time for smallest interval runs
+#$ -l h_rt=12:00:00
+# requests one machine node with at least 16 processors
+#$ -pe omp 4
+#$ -l mem_per_core=8G
+#$ -t 1-198:1
+
+sim=$[$SGE_TASK_ID+2]
+
+# Run linux/application commands for job
+module load R/3.2.3
+
+Rscript OPEEmods.R $NSLOTS $sim /projectnb/lagest/Datasets/BC1_nullOR/ /project/lagest/NullOR_OPEE/nullOR_opee_
